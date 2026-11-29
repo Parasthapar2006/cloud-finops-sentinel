@@ -23,6 +23,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true", help="Report only, do not delete")
     parser.add_argument("--slack-webhook", default=None, help="Slack webhook URL")
     parser.add_argument("--json-out", default=None, help="Save the report to a JSON file")
+    parser.add_argument("--dashboard", action="store_true", help="Create dashboard.html and open it in the browser")
     args = parser.parse_args()
 
     if args.demo:
@@ -76,6 +77,11 @@ def main():
         with open(args.json_out, "w") as f:
             json.dump(report, f, indent=2)
         log.info(f"Report saved to {args.json_out}")
+
+    if args.dashboard:
+        from reporters.html_reporter import write_dashboard
+        path = write_dashboard(report)
+        log.info(f"Dashboard saved to {path} (opening in browser)")
 
     if args.slack_webhook:
         from reporters.slack_reporter import SlackReporter

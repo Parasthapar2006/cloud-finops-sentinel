@@ -21,7 +21,11 @@ Runs on built-in sample data, so you only need Python and the `rich` library.
 pip install rich
 python main.py --demo
 python main.py --demo --json-out report.json   # also save the report
+python main.py --demo --dashboard              # open the web dashboard in your browser
 ```
+
+The dashboard (`dashboard.html`) is a single offline page with summary cards,
+savings charts and detail tables, plus a light/dark theme toggle.
 
 ## Quick Start (real Azure)
 
