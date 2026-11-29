@@ -13,7 +13,17 @@ Serverless cloud financial management bot that automatically detects and elimina
 - Saved **32% cloud OPEX** across 100+ workloads
 - Fully automated, zero manual intervention required
 
-## Quick Start
+## Demo Mode (no Azure account needed)
+
+Runs on built-in sample data, so you only need Python and the `rich` library.
+
+```bash
+pip install rich
+python main.py --demo
+python main.py --demo --json-out report.json   # also save the report
+```
+
+## Quick Start (real Azure)
 
 ```bash
 pip install -r requirements.txt
