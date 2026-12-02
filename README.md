@@ -30,4 +30,4 @@ java Main --demo --json-out report.json
 Cost = size in GB x price per GB (example: 512 GB x $0.0528 = $27.03 per month).
 Prices are estimates.
 
-Based on the open-source project shashank021988/cloud-finops-sentinel (Python).
+Based on the open-source project shashank021988/cloud-finops-sentinel.

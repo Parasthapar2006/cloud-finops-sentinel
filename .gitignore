@@ -1,7 +1,5 @@
 .env
-__pycache__/
-*.pyc
-.pytest_cache/
-.venv/
-venv/
 reports/
+*.class
+out/
+dashboard.html
