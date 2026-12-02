@@ -1,37 +1,33 @@
-# Cloud FinOps Sentinel
+# Cloud FinOps Sentinel (Java version)
 
-Serverless cloud financial management bot that automatically detects and eliminates cloud waste across Azure and AWS.
+Finds wasted cloud resources (unattached disks, old snapshots, unused public IPs)
+and VMs with very low CPU, then shows how much money can be saved.
+Runs on built-in sample data, so no Azure account is needed.
 
-## Features
-- Detects unattached managed disks, orphan snapshots, idle public IPs
-- VM rightsizing recommendations via Azure Monitor metrics
-- Auto-schedules non-prod workloads to save costs off-hours
-- Infracost PR gates blocking budget overruns
-- Slack/Teams notifications with savings breakdown
+## Requirements
+JDK 11 or newer (check with `javac -version`). No other libraries.
 
-## Impact
-- Saved **32% cloud OPEX** across 100+ workloads
-- Fully automated, zero manual intervention required
-
-## Demo Mode (no Azure account needed)
-
-Runs on built-in sample data, so you only need Python and the `rich` library.
-
-```bash
-pip install rich
-python main.py --demo
-python main.py --demo --json-out report.json   # also save the report
-python main.py --demo --dashboard              # open the web dashboard in your browser
+## Run (Windows cmd, inside this folder)
+```
+javac *.java
+java Main --demo
+java Main --demo --dashboard
+java Main --demo --json-out report.json
 ```
 
-The dashboard (`dashboard.html`) is a single offline page with summary cards,
-savings charts and detail tables, plus a light/dark theme toggle.
+## Files
+| File | Job |
+|---|---|
+| Main.java | Entry point, reads options, runs everything |
+| MockData.java | Sample disks, snapshots, IPs and VMs |
+| WasteDetector.java | Finds waste and calculates monthly cost |
+| RightsizingEngine.java | Finds VMs under 10% CPU |
+| ConsoleReporter.java | Prints tables in the terminal |
+| HtmlReporter.java | Creates dashboard.html and opens it |
+| Json.java | Small JSON writer |
+| template.html | Dashboard page layout |
 
-## Quick Start (real Azure)
+Cost = size in GB x price per GB (example: 512 GB x $0.0528 = $27.03 per month).
+Prices are estimates.
 
-```bash
-pip install -r requirements.txt
-cp .env.example .env
-# Edit .env with your Azure credentials
-python main.py --dry-run
-```
+Based on the open-source project shashank021988/cloud-finops-sentinel (Python).
